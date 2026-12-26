@@ -7,23 +7,28 @@ const toastConfig = themeConfig.effects.toast;
 const DURATION = toastConfig.duration;
 const EXIT_DURATION = toastConfig.exitDuration;
 
-export default function Toast({ message, type = 'success', visible, trigger, onClose }) {
+export default function Toast({ message, type = 'success', visible, onClose }) {
   const [show, setShow] = useState(false);
 
   useEffect(() => {
     if (!visible) return;
 
-    // 用 setTimeout 把进入动画推到下一帧，避免 StrictMode/HMR 把 rAF 冲掉
-    const enter = setTimeout(() => setShow(true), 0);
+    // 双 rAF 确保先完成一帧隐藏态绘制，再切到显示态，过渡才有起点。
+    // 单次 setTimeout(0) 不保证经过渲染帧，重挂载快速触发时会丢失进场动画。
+    let raf2;
+    const raf1 = requestAnimationFrame(() => {
+      raf2 = requestAnimationFrame(() => setShow(true));
+    });
     const dismiss = setTimeout(() => setShow(false), DURATION);
     const close = setTimeout(() => onClose(), DURATION + EXIT_DURATION);
 
     return () => {
-      clearTimeout(enter);
+      cancelAnimationFrame(raf1);
+      cancelAnimationFrame(raf2);
       clearTimeout(dismiss);
       clearTimeout(close);
     };
-  }, [visible, trigger, onClose]);
+  }, [visible, onClose]);
 
   if (!visible || typeof document === 'undefined') return null;
 
@@ -75,7 +80,10 @@ export default function Toast({ message, type = 'success', visible, trigger, onC
         {/* 标题 + 内容 */}
         <div className="flex-1 min-w-0 pt-0.5">
           <h4 className="text-sm font-semibold leading-tight">{title}</h4>
-          <p className="mt-0.5 text-sm opacity-85 leading-snug">{message}</p>
+          {/* 文案与标题重复（如"复制成功"）时不再渲染第二行 */}
+          {message && message !== title && (
+            <p className="mt-0.5 text-sm opacity-85 leading-snug">{message}</p>
+          )}
         </div>
 
         {/* 关闭按钮 */}

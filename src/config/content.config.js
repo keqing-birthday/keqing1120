@@ -21,7 +21,7 @@ export const homeSections = [
     status: 'enable',
     titleImage: {
       // 首页大标题图（建议透明底 PNG）
-      src: '/images/hero-title.png',
+      src: '/images/opt/hero-title-1600.webp',
       alt: '刻晴生日会 需要你的加入',
     },
     description:
@@ -37,10 +37,10 @@ export const homeSections = [
     },
     // 右侧轮播图：历年生日贺图，按需增删
     slides: [
-      { src: '/images/birthday-2021.jpg', alt: '2021年刻晴生日' },
-      { src: '/images/birthday-2022.jpg', alt: '2022年刻晴生日' },
-      { src: '/images/birthday-2023.jpg', alt: '2023年刻晴生日' },
-      { src: '/images/birthday-2024.jpg', alt: '2024年刻晴生日' },
+      { src: '/images/opt/birthday-2021-768.webp', alt: '2021年刻晴生日' },
+      { src: '/images/opt/birthday-2022-768.webp', alt: '2022年刻晴生日' },
+      { src: '/images/opt/birthday-2023-768.webp', alt: '2023年刻晴生日' },
+      { src: '/images/opt/music-cover-768.webp', alt: '2024年刻晴生日' },
     ],
   },
   {
@@ -54,37 +54,37 @@ export const homeSections = [
       {
         name: '我家晴宝不可能这么可爱',
         role: '主办',
-        avatar: '/images/direct.webp',
+        avatar: '/images/opt/direct-160.webp',
         bilibili: 'https://space.bilibili.com/3546695900072565',
       },
       {
         name: '三代',
         role: '三维动画与导播',
-        avatar: '/images/b_bfa0f2a5341561b777411c5044f160e9.jpg',
+        avatar: '/images/opt/b_bfa0f2a5341561b777411c5044f160e9-160.webp',
         bilibili: 'https://space.bilibili.com/1418606',
       },
       {
         name: 'ink ECY',
         role: '剧场与同人作者',
-        avatar: '/images/b_b1c20e6b96481e6271ac9cc1404061e1.jpg',
+        avatar: '/images/opt/b_b1c20e6b96481e6271ac9cc1404061e1-160.webp',
         bilibili: 'https://space.bilibili.com/1740529490',
       },
       {
         name: '一条梦醒的鱼',
         role: '剪辑/七圣召唤',
-        avatar: '/images/f377c50438d10e713facbc468e41310a.png',
+        avatar: '/images/opt/f377c50438d10e713facbc468e41310a-160.webp',
         bilibili: 'https://space.bilibili.com/348817613',
       },
       {
         name: '玉衡星织',
         role: '数字影像工程师',
-        avatar: '/images/026-06-25_220956_592.jpg',
+        avatar: '/images/opt/026-06-25_220956_592-160.webp',
         bilibili: 'https://space.bilibili.com/3493106890574497',
       },
       {
         name: 'AngelNeko橙',
         role: '音乐制作',
-        avatar: '/images/98CFC6FEF95864A7EA6C7BA5676E322A.jpg',
+        avatar: '/images/opt/98CFC6FEF95864A7EA6C7BA5676E322A-160.webp',
         bilibili: 'https://space.bilibili.com/205873966',
       },
     ],
@@ -155,14 +155,14 @@ export const contributorsPage = {
   title: '全部贡献者名单',
   description: '感谢每一位为刻晴生日会付出心血的老师，排名不分先后。',
   members: [
-    { name: '我家晴宝不可能这么可爱', role: '主办', avatar: '/images/direct.webp', bilibili: 'https://space.bilibili.com/3546695900072565' },
-    { name: '三代', role: '三维动画与导播', avatar: '/images/b_bfa0f2a5341561b777411c5044f160e9.jpg', bilibili: 'https://space.bilibili.com/1418606' },
-    { name: 'ink ECY', role: '剧场与同人作者', avatar: '/images/b_b1c20e6b96481e6271ac9cc1404061e1.jpg', bilibili: 'https://space.bilibili.com/1740529490' },
-    { name: '一条梦醒的鱼', role: '剪辑/七圣召唤', avatar: '/images/f377c50438d10e713facbc468e41310a.png', bilibili: 'https://space.bilibili.com/348817613' },
-    { name: '玉衡星织', role: '数字影像工程师', avatar: '/images/026-06-25_220956_592.jpg', bilibili: 'https://space.bilibili.com/3493106890574497' },
-    { name: 'AngelNeko橙', role: '音乐制作', avatar: '/images/98CFC6FEF95864A7EA6C7BA5676E322A.jpg', bilibili: 'https://space.bilibili.com/205873966' },
-    { name: '艺人小D桑', role: '翻唱/剪辑', avatar: '/images/9a0db07de8e97087eb9a1cd27b8067a7.jpg', bilibili: 'https://space.bilibili.com/442724416' },
-    { name: '蔷薇少女祥瑞', role: '剪纸/同人作者', avatar: '/images/E3755DF02E646EAFE3C278F7C9224CA0.png', bilibili: 'https://space.bilibili.com/502562714' },
+    { name: '我家晴宝不可能这么可爱', role: '主办', avatar: '/images/opt/direct-160.webp', bilibili: 'https://space.bilibili.com/3546695900072565' },
+    { name: '三代', role: '三维动画与导播', avatar: '/images/opt/b_bfa0f2a5341561b777411c5044f160e9-160.webp', bilibili: 'https://space.bilibili.com/1418606' },
+    { name: 'ink ECY', role: '剧场与同人作者', avatar: '/images/opt/b_b1c20e6b96481e6271ac9cc1404061e1-160.webp', bilibili: 'https://space.bilibili.com/1740529490' },
+    { name: '一条梦醒的鱼', role: '剪辑/七圣召唤', avatar: '/images/opt/f377c50438d10e713facbc468e41310a-160.webp', bilibili: 'https://space.bilibili.com/348817613' },
+    { name: '玉衡星织', role: '数字影像工程师', avatar: '/images/opt/026-06-25_220956_592-160.webp', bilibili: 'https://space.bilibili.com/3493106890574497' },
+    { name: 'AngelNeko橙', role: '音乐制作', avatar: '/images/opt/98CFC6FEF95864A7EA6C7BA5676E322A-160.webp', bilibili: 'https://space.bilibili.com/205873966' },
+    { name: '艺人小D桑', role: '翻唱/剪辑', avatar: '/images/opt/9a0db07de8e97087eb9a1cd27b8067a7-160.webp', bilibili: 'https://space.bilibili.com/442724416' },
+    { name: '蔷薇少女祥瑞', role: '剪纸/同人作者', avatar: '/images/opt/E3755DF02E646EAFE3C278F7C9224CA0-160.webp', bilibili: 'https://space.bilibili.com/502562714' },
     // 在此继续添加更多成员
     // { name: '示例昵称', role: '示例职位', avatar: '/images/xxx.jpg', bilibili: '' },
   ],
@@ -178,7 +178,7 @@ export const playlist = [
     title: '刻晴赋',
     artist: '夏翊然',
     src: '/music/keqing-fu.mp3',
-    cover: '/images/music-cover.jpg',
+    cover: '/images/opt/music-cover-480.webp',
   },
 ];
 

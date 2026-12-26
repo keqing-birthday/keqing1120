@@ -10,6 +10,11 @@ import { themeConfig } from '../config/theme.config';
 
 const swiperConfig = themeConfig.effects.swiper;
 
+// 「减少动态效果」时关闭轮播自动播放
+const prefersReducedMotion =
+  typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 export default function HeroSection({
   titleImage,
   description,
@@ -94,24 +99,34 @@ export default function HeroSection({
               <div className="w-full h-full rounded-[20px] overflow-hidden">
                 <Swiper
                   modules={[Autoplay, Navigation]}
-                  autoplay={{ delay: swiperConfig.autoplayDelay, disableOnInteraction: false }}
+                  autoplay={
+                    prefersReducedMotion
+                      ? false
+                      : { delay: swiperConfig.autoplayDelay, disableOnInteraction: false }
+                  }
                   navigation
                   loop
                   className="w-full h-full max-w-full max-h-full"
                 >
-                  {slides.map(({ src, alt }, i) => (
-                    <SwiperSlide key={i}>
-                      <img
-                        src={src}
-                        alt={alt}
-                        className="w-full h-full object-cover"
-                        width={768}
-                        height={768}
-                        loading={i === 0 ? 'eager' : 'lazy'}
-                        decoding="async"
-                      />
-                    </SwiperSlide>
-                  ))}
+                  {slides.map(({ src, alt }, i) => {
+                    // 优化后的轮播图（/images/opt/*-768.webp）自动生成 480w 备选
+                    const optimized = src.endsWith('-768.webp');
+                    return (
+                      <SwiperSlide key={i}>
+                        <img
+                          src={src}
+                          srcSet={optimized ? `${src.replace('-768.webp', '-480.webp')} 480w, ${src} 768w` : undefined}
+                          sizes={optimized ? '(max-width: 1024px) 100vw, 40vw' : undefined}
+                          alt={alt}
+                          className="w-full h-full object-cover"
+                          width={768}
+                          height={768}
+                          loading={i === 0 ? 'eager' : 'lazy'}
+                          decoding="async"
+                        />
+                      </SwiperSlide>
+                    );
+                  })}
                 </Swiper>
               </div>
             </LiquidGlass>

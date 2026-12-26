@@ -310,9 +310,28 @@ export default function ContentParticles() {
       ctx.globalAlpha = 1;
     };
 
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     const updateAndDraw = () => {
       if (!isVisible) {
         animationId = null;
+        return;
+      }
+
+      // 「减少动态效果」：只画一帧静态粒子/雾气，不启动循环
+      if (reduceMotion) {
+        animationId = null;
+        const rect0 = canvas.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect0.width, rect0.height);
+        const drawStatic = () => {
+          if (isDark) {
+            mists.forEach((m) => drawMist(m, rect0));
+            particles.forEach((p) => drawDot(p, rect0));
+          } else {
+            particles.forEach((p) => drawPetal(p));
+          }
+        };
+        drawStatic();
         return;
       }
 

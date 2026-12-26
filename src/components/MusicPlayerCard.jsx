@@ -6,7 +6,7 @@ import { themeConfig } from '../config/theme.config';
 
 const musicVisualizerConfig = themeConfig.effects.animations.musicVisualizer;
 
-export default function MusicPlayerCard({ compact = false }) {
+export default function MusicPlayerCard({ compact = false, deferCover = false }) {
   const {
     currentTrack, isPlaying, currentTime, duration, volume,
     toggle, next, prev, seek, setVolume
@@ -27,9 +27,9 @@ export default function MusicPlayerCard({ compact = false }) {
     return (
       <LiquidGlass className="p-3 w-64 sm:w-72" cornerRadius={16}>
         <div className="flex items-center gap-3">
-          {/* 封面 */}
+          {/* 封面：deferCover 时先不加载图片（弹层尚未打开过，避免白下流量） */}
           <div className="relative w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 bg-keqing-purple/10">
-            {currentTrack.cover ? (
+            {currentTrack.cover && !deferCover ? (
               <OptimizedImage
                 src={currentTrack.cover}
                 alt={currentTrack.title}
@@ -109,14 +109,37 @@ export default function MusicPlayerCard({ compact = false }) {
         <div className="text-sm text-[var(--text-secondary)] truncate">{currentTrack.artist}</div>
       </div>
 
-      {/* 进度条 */}
+      {/* 进度条：role=slider 支持键盘操作（←/→ 快退快进 5s，Home/End 首尾） */}
       <div className="mb-4">
         <div
-          className="h-1.5 bg-black/10 dark:bg-white/10 rounded-full cursor-pointer overflow-hidden"
+          className="h-1.5 bg-black/10 dark:bg-white/10 rounded-full cursor-pointer overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-keqing-purple/60"
+          role="slider"
+          aria-label="播放进度"
+          aria-valuemin={0}
+          aria-valuemax={Math.round(duration) || 0}
+          aria-valuenow={Math.round(currentTime)}
+          tabIndex={0}
           onClick={(e) => {
             const rect = e.currentTarget.getBoundingClientRect();
             const percent = (e.clientX - rect.left) / rect.width;
             seek(percent * duration);
+          }}
+          onKeyDown={(e) => {
+            if (!duration) return;
+            const STEP = 5;
+            if (e.key === 'ArrowRight') {
+              e.preventDefault();
+              seek(Math.min(duration, currentTime + STEP));
+            } else if (e.key === 'ArrowLeft') {
+              e.preventDefault();
+              seek(Math.max(0, currentTime - STEP));
+            } else if (e.key === 'Home') {
+              e.preventDefault();
+              seek(0);
+            } else if (e.key === 'End') {
+              e.preventDefault();
+              seek(duration);
+            }
           }}
         >
           <div
@@ -172,6 +195,7 @@ export default function MusicPlayerCard({ compact = false }) {
           value={volume}
           onChange={(e) => setVolume(parseFloat(e.target.value))}
           className="flex-1 h-1 accent-keqing-purple"
+          aria-label="音量"
         />
       </div>
     </LiquidGlass>

@@ -3,18 +3,12 @@ import http from 'node:http';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { seoRoutes, siteUrl } from '../src/config/seo.config.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(__dirname, '../dist');
 const port = 4321;
 const baseUrl = `http://localhost:${port}`;
-
-// 需要预渲染的路由，以及每个路由自己的 SEO 元信息
-const siteUrl = 'https://keqing1120.cn';
-const routes = [
-  { path: '/', title: '刻晴生日会 - 璃月七星玉衡星' },
-  { path: '/contributors/', title: '全部贡献者名单 - 刻晴生日会' },
-];
 
 const mimeTypes = {
   '.html': 'text/html',
@@ -29,6 +23,7 @@ const mimeTypes = {
   '.ico': 'image/x-icon',
   '.woff2': 'font/woff2',
   '.woff': 'font/woff',
+  '.xml': 'application/xml',
 };
 
 function startServer() {
@@ -68,6 +63,66 @@ function startServer() {
   });
 }
 
+// 把路由 meta 写入页面：title / canonical / og / twitter，
+// 并按路由注入首屏资源 preload（与 App.jsx 的 RouteMeta 同源，seo.config.js）
+async function applyRouteMeta(page, route) {
+  await page.evaluate(
+    (route) => {
+      document.title = route.title;
+      const url = `${route.siteUrl}${route.path}`;
+      const setAttr = (selector, attr, value) => {
+        const el = document.querySelector(selector);
+        if (el) el.setAttribute(attr, value);
+      };
+      setAttr('meta[name="description"]', 'content', route.description);
+      setAttr('link[rel="canonical"]', 'href', url);
+      setAttr('meta[property="og:url"]', 'content', url);
+      setAttr('meta[property="og:title"]', 'content', route.title);
+      setAttr('meta[property="og:description"]', 'content', route.description);
+      setAttr('meta[property="og:image"]', 'content', route.ogImage);
+      setAttr('meta[name="twitter:title"]', 'content', route.title);
+      setAttr('meta[name="twitter:description"]', 'content', route.description);
+      setAttr('meta[name="twitter:image"]', 'content', route.ogImage);
+
+      // 先清掉基底 HTML 可能带有的图片 preload（SPA 回退时基底是首页快照），
+      // 再按本路由需要注入，保证每个路由的预加载精确
+      document
+        .querySelectorAll('link[rel="preload"][as="image"]')
+        .forEach((el) => el.remove());
+      if (route.preloadImage) {
+        const link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.href = route.preloadImage;
+        document.head.appendChild(link);
+      }
+    },
+    { ...route, siteUrl },
+  );
+}
+
+// 用路由表生成 sitemap.xml，lastmod 取构建当天
+async function writeSitemap() {
+  const today = new Date().toISOString().slice(0, 10);
+  const urls = seoRoutes
+    .map(
+      (r) => `  <url>
+    <loc>${siteUrl}${r.path}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>${r.path === '/' ? '1.0' : '0.8'}</priority>
+  </url>`,
+    )
+    .join('\n');
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls}
+</urlset>
+`;
+  await fs.writeFile(path.join(distDir, 'sitemap.xml'), xml, 'utf-8');
+  console.log(`✓ sitemap.xml 已生成（lastmod ${today}）`);
+}
+
 async function prerender() {
   const server = await startServer();
   let browser;
@@ -83,28 +138,14 @@ async function prerender() {
       return;
     }
 
-    for (const route of routes) {
+    for (const route of seoRoutes) {
       const page = await browser.newPage();
       await page.goto(`${baseUrl}${route.path}`, { waitUntil: 'networkidle' });
 
       // 等待 React 渲染完成
       await page.waitForSelector('#root', { state: 'attached' });
 
-      // 每个路由写入各自的 title / canonical / og 元信息，避免全部复用首页
-      await page.evaluate(
-        ({ title, url }) => {
-          document.title = title;
-          const setAttr = (selector, attr, value) => {
-            const el = document.querySelector(selector);
-            if (el) el.setAttribute(attr, value);
-          };
-          setAttr('link[rel="canonical"]', 'href', url);
-          setAttr('meta[property="og:url"]', 'content', url);
-          setAttr('meta[property="og:title"]', 'content', title);
-          setAttr('meta[name="twitter:title"]', 'content', title);
-        },
-        { title: route.title, url: `${siteUrl}${route.path}` },
-      );
+      await applyRouteMeta(page, route);
 
       const html = await page.content();
 
@@ -119,6 +160,8 @@ async function prerender() {
       console.log(`✓ 预渲染 ${route.path} -> ${outputPath}`);
       await page.close();
     }
+
+    await writeSitemap();
   } catch (err) {
     console.error('预渲染失败：', err.message);
     console.error('提示：如果尚未安装 Playwright 浏览器，请运行 npx playwright install chromium');

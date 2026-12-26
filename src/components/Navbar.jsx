@@ -38,6 +38,8 @@ const externalLinks = [
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isMusicCardOpen, setIsMusicCardOpen] = useState(false);
+  // 音乐弹层首次打开前不加载封面图（弹层常驻 DOM，关闭时也挂着 <img>）
+  const [musicCardEverOpened, setMusicCardEverOpened] = useState(false);
   const [isOverHero, setIsOverHero] = useState(true);
   const [isDark, setIsDark] = useState(false);
   const { isPlaying, currentTrack } = useMusic();
@@ -45,8 +47,11 @@ export default function Navbar() {
   const musicPopupRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
+  // 归一化路径：/contributors 与 /contributors/ 视为同一路由
+  const pathname = location.pathname.replace(/\/+$/, '') || '/';
 
-  // 浅色模式位于封面区时，导航栏切为深色外观
+  // 浅色模式位于封面区时，导航栏切为深色外观。
+  // 依赖 location.pathname：从其它页面跳回首页后 #home 才挂载，需要重查
   useEffect(() => {
     const checkHero = () => {
       const hero = document.getElementById('home');
@@ -64,7 +69,7 @@ export default function Navbar() {
       window.removeEventListener('scroll', checkHero);
       window.removeEventListener('resize', checkHero);
     };
-  }, []);
+  }, [location.pathname]);
 
   // 监听主题变化（含系统主题）
   useEffect(() => {
@@ -150,7 +155,7 @@ export default function Navbar() {
                   {navLinks.map(({ id, label, to }) => {
                     // home 走 scrollToSection（Link 导航到同一路径是无操作，页面不会回顶）
                     const isRoute = to && !to.startsWith('/#') && id !== 'home';
-                    const active = location.pathname === to;
+                    const active = pathname === to;
                     const className = `px-3 py-1.5 text-sm rounded-lg transition-colors ease-apple duration-300 ${
                       active
                         ? 'text-keqing-purple bg-keqing-purple/10'
@@ -193,7 +198,7 @@ export default function Navbar() {
                 {/* 右侧页面导航 */}
                 <div className="hidden md:flex items-center gap-1 pr-2 border-r border-gray-300/50 dark:border-gray-700/50">
                   {rightNavLinks.map(({ id, label, to }) => {
-                    const active = location.pathname === to;
+                    const active = pathname === to;
                     return (
                       <Link
                         key={id}
@@ -217,7 +222,10 @@ export default function Navbar() {
                   <div className="2xl:hidden">
                     <button
                       ref={musicButtonRef}
-                      onClick={() => setIsMusicCardOpen(!isMusicCardOpen)}
+                      onClick={() => {
+                        setIsMusicCardOpen(!isMusicCardOpen);
+                        setMusicCardEverOpened(true);
+                      }}
                       aria-label="音乐播放器"
                       aria-expanded={isMusicCardOpen}
                       className={`p-2 rounded-full transition-colors ease-apple duration-300 ${
@@ -262,27 +270,29 @@ export default function Navbar() {
           </div>
         </LiquidGlass>
 
-        {/* 音乐播放器弹出卡片 */}
+        {/* 音乐播放器弹出卡片：关闭时 inert，内部控件不可被 Tab 聚焦 */}
         {currentTrack && (
           <div
             ref={musicPopupRef}
+            inert={!isMusicCardOpen}
             className={`absolute right-3 md:right-6 top-full mt-2 z-50 origin-top-right transition-all duration-200 ease-apple ${
               isMusicCardOpen
                 ? 'opacity-100 pointer-events-auto'
                 : 'opacity-0 scale-95 -translate-y-1 pointer-events-none'
             }`}
           >
-            <MusicPlayerCard compact />
+            <MusicPlayerCard compact deferCover={!musicCardEverOpened} />
           </div>
         )}
       </nav>
 
-      {/* Mobile Menu */}
+      {/* Mobile Menu：关闭时 inert，内部链接不可被 Tab 聚焦 */}
       <div
+        inert={!isMobileMenuOpen}
         className={`md:hidden fixed top-[72px] left-3 right-3 z-40 transition-all duration-200 ease-apple origin-top ${
           isMobileMenuOpen
             ? 'opacity-100 pointer-events-auto'
-            : 'opacity-0 scale-95 -translate-y-2 pointer-events-none'
+            : 'invisible opacity-0 scale-95 -translate-y-2 pointer-events-none'
         }`}
         aria-hidden={!isMobileMenuOpen}
       >

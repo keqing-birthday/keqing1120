@@ -1,6 +1,6 @@
-@import '@chinese-fonts/lxgw-neo-zhi-song/dist/LXGWNeoZhiSong/result.css';
-@import 'lxgw-wenkai-lite-webfont/lxgwwenkailite-regular.css';
-@import 'lxgw-wenkai-lite-webfont/lxgwwenkailite-bold.css';
+/* 字体：scripts/subset_fonts.py 按站点实际用字子集化（840 码点 / 3 个 woff2 / 共 478KB），
+   替代整包 LXGW 字体（378 个分片）。新增文案后若出现缺字，重跑该脚本即可。 */
+@import './styles/fonts.css';
 
 @tailwind base;
 @tailwind components;
@@ -35,6 +35,14 @@ body {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* 浅色模式下渐变终点太淡（#da70d6 在 #efe6f3 上约 2.38:1，低于大字号 3:1），
+   换深一档的紫红保证标题右半可读 */
+.light .gradient-text {
+  background: linear-gradient(135deg, var(--accent-purple), #a03ea0);
+  -webkit-background-clip: text;
+  background-clip: text;
 }
 
 .gold-gradient {
@@ -129,6 +137,23 @@ html:not(.dark) header.hero-mode .liquid-glass:hover,
 html.dark header.hero-mode .liquid-glass:hover,
 .dark header.hero-mode .liquid-glass:hover {
   background: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Hero 内容区按钮的 Glass：与导航栏同款通透玻璃。
+   否则浅色模式下 .glass-card 的灰底压在深色星空上既难看，
+   又让「了解更多」的文字对比度掉到 1.1:1（见可访问性审查） */
+#home .glass-card {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.22) !important;
+  box-shadow: none !important;
+}
+#home .glass-card:hover {
+  background-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Hero 按钮文字阴影：星空背景上保证可读（同 header.hero-mode 的做法） */
+#home button {
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
 
 html.light header.hero-mode .liquid-glass-blur,
@@ -529,7 +554,7 @@ header.hero-mode button:hover {
 .reveal {
   opacity: 0;
   transform: translateY(16px);
-  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s ease-out;
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.is-visible {
@@ -537,11 +562,22 @@ header.hero-mode button:hover {
   transform: none;
 }
 
+/* 用户开启「减少动态效果」时的全局降级：
+   静态化所有 CSS 动画/过渡，JS 侧粒子与轮播在各自组件里单独处理 */
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

@@ -1,20 +1,12 @@
 import { BrowserRouter, Routes, Route, Link, useLocation } from 'react-router-dom';
-import { lazy, Suspense, useEffect } from 'react';
+import { useEffect } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import { MusicProvider } from './context/MusicContext';
 import Navbar from './components/Navbar';
 import HomePage from './pages/HomePage';
+import AllContributorsPage from './pages/AllContributorsPage';
 import MusicPlayerWidget from './components/MusicPlayerWidget';
-
-const AllContributorsPage = lazy(() => import('./pages/AllContributorsPage'));
-
-function PageSpinner() {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-[var(--page-bg)]">
-      <div className="w-10 h-10 border-4 border-keqing-purple border-t-transparent rounded-full animate-spin" />
-    </div>
-  );
-}
+import { siteUrl, matchSeoRoute } from './config/seo.config';
 
 // 路由切换时回到顶部（React Router 不会自动重置滚动位置）
 function ScrollToTop() {
@@ -22,6 +14,36 @@ function ScrollToTop() {
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+  return null;
+}
+
+// 客户端导航后同步路由级 meta（title / canonical / og / twitter），
+// 与 scripts/prerender.js 共用 seo.config.js 的同一份数据。
+function RouteMeta() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const route = matchSeoRoute(pathname);
+    if (!route) return;
+
+    document.title = route.title;
+
+    const setContent = (selector, attr, value) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute(attr, value);
+    };
+    const url = `${siteUrl}${route.path}`;
+    setContent('meta[name="description"]', 'content', route.description);
+    setContent('link[rel="canonical"]', 'href', url);
+    setContent('meta[property="og:url"]', 'content', url);
+    setContent('meta[property="og:title"]', 'content', route.title);
+    setContent('meta[property="og:description"]', 'content', route.description);
+    setContent('meta[property="og:image"]', 'content', route.ogImage);
+    setContent('meta[name="twitter:title"]', 'content', route.title);
+    setContent('meta[name="twitter:description"]', 'content', route.description);
+    setContent('meta[name="twitter:image"]', 'content', route.ogImage);
+  }, [pathname]);
+
   return null;
 }
 
@@ -46,18 +68,12 @@ function App() {
       <MusicProvider>
         <BrowserRouter>
           <ScrollToTop />
+          <RouteMeta />
           <div className="min-h-screen bg-[var(--page-bg)] text-[var(--text-primary)] transition-colors ease-apple duration-300">
             <Navbar />
             <Routes>
               <Route path="/" element={<HomePage />} />
-              <Route
-                path="/contributors"
-                element={
-                  <Suspense fallback={<PageSpinner />}>
-                    <AllContributorsPage />
-                  </Suspense>
-                }
-              />
+              <Route path="/contributors" element={<AllContributorsPage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             <MusicPlayerWidget />
