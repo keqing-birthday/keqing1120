@@ -335,7 +335,8 @@ export const themeConfig = {
         status: 'enable',
         duration: '0.5s',
         distance: '24px',
-        easing: 'ease-out',
+        // Apple 风格缓出（与 tailwind ease-apple 一致）
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
 
       // 按钮悬停发光 + 上浮

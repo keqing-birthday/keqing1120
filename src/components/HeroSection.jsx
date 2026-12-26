@@ -27,7 +27,7 @@ export default function HeroSection({
       <Starfield />
 
       <div className="relative z-10 max-w-7xl mx-auto px-3 sm:px-4 md:px-6 py-20 pt-24 min-w-0">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10 items-center lg:items-start min-w-0 transition-all duration-300 ease-out">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-10 items-center lg:items-start min-w-0 transition-all duration-300 ease-apple">
           {/* 左侧文字 */}
           <div className="text-center lg:text-left min-w-0">
             <h1 className="mb-4 lg:mt-[5px]">
@@ -35,7 +35,7 @@ export default function HeroSection({
                 <img
                   src={titleImage.src}
                   alt={titleImage.alt}
-                  className="w-full max-w-lg mx-auto lg:mx-0 h-auto transition-all duration-300 ease-out"
+                  className="w-full max-w-lg mx-auto lg:mx-0 h-auto transition-all duration-300 ease-apple"
                   width={1600}
                   height={759}
                   loading="eager"
@@ -44,14 +44,14 @@ export default function HeroSection({
                 />
               )}
             </h1>
-            <p className="text-base sm:text-lg md:text-xl text-[var(--text-secondary)] mb-8 max-w-lg mx-auto lg:mx-0 break-words transition-all duration-300 ease-out">
+            <p className="text-base sm:text-lg md:text-xl text-[var(--text-secondary)] mb-8 max-w-lg mx-auto lg:mx-0 break-words transition-all duration-300 ease-apple">
               {description}
             </p>
-            <div className="flex flex-col [@media(min-width:375px)]:flex-row flex-wrap gap-3 [@media(min-width:375px)]:gap-4 justify-center lg:justify-start transition-all duration-300 ease-out">
+            <div className="flex flex-col [@media(min-width:375px)]:flex-row flex-wrap gap-3 [@media(min-width:375px)]:gap-4 justify-center lg:justify-start transition-all duration-300 ease-apple">
               <Glass className="inline-block w-full [@media(min-width:375px)]:w-auto" cornerRadius={999}>
                 <button
                   onClick={() => scrollTo(primaryButton.targetId)}
-                  className="w-full [@media(min-width:375px)]:w-auto px-8 py-3 rounded-full font-bold btn-glow transition-colors"
+                  className="w-full [@media(min-width:375px)]:w-auto px-8 py-3 rounded-full font-bold btn-glow transition-colors ease-apple duration-300"
                   style={{
                     backgroundColor: 'var(--home-hero-primary-button-bg)',
                     color: 'var(--home-hero-primary-button-text)',
@@ -69,7 +69,7 @@ export default function HeroSection({
               <Glass className="inline-block w-full [@media(min-width:375px)]:w-auto" cornerRadius={999}>
                 <button
                   onClick={() => scrollTo(secondaryButton.targetId)}
-                  className="w-full [@media(min-width:375px)]:w-auto px-8 py-3 rounded-full font-bold btn-glow transition-colors"
+                  className="w-full [@media(min-width:375px)]:w-auto px-8 py-3 rounded-full font-bold btn-glow transition-colors ease-apple duration-300"
                   style={{
                     color: 'var(--home-hero-secondary-button-text)',
                   }}
@@ -89,7 +89,7 @@ export default function HeroSection({
           </div>
 
           {/* 右侧轮播 */}
-          <div className="relative w-full max-w-full min-w-0 aspect-[4/5] md:aspect-square transition-all duration-300 ease-out">
+          <div className="relative w-full max-w-full min-w-0 aspect-[4/5] md:aspect-square transition-all duration-300 ease-apple">
             <LiquidGlass className="absolute inset-0 p-1 max-w-full max-h-full" cornerRadius={24}>
               <div className="w-full h-full rounded-[20px] overflow-hidden">
                 <Swiper

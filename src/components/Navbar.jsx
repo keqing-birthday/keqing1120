@@ -151,7 +151,7 @@ export default function Navbar() {
                     // home 走 scrollToSection（Link 导航到同一路径是无操作，页面不会回顶）
                     const isRoute = to && !to.startsWith('/#') && id !== 'home';
                     const active = location.pathname === to;
-                    const className = `px-3 py-1.5 text-sm rounded-lg transition-colors ${
+                    const className = `px-3 py-1.5 text-sm rounded-lg transition-colors ease-apple duration-300 ${
                       active
                         ? 'text-keqing-purple bg-keqing-purple/10'
                         : 'text-gray-700 dark:text-gray-300 hover:text-keqing-purple dark:hover:text-keqing-purple hover:bg-black/5 dark:hover:bg-white/5'
@@ -182,7 +182,7 @@ export default function Navbar() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={label}
-                        className="flex items-center justify-center w-9 h-9 text-gray-700 dark:text-gray-300 hover:text-keqing-purple dark:hover:text-keqing-purple transition-colors rounded-lg hover:bg-black/5 dark:hover:bg-white/5"
+                        className="flex items-center justify-center w-9 h-9 text-gray-700 dark:text-gray-300 hover:text-keqing-purple dark:hover:text-keqing-purple transition-colors ease-apple duration-300 rounded-lg hover:bg-black/5 dark:hover:bg-white/5"
                       >
                         {Icon && <Icon size={20} />}
                       </a>
@@ -198,7 +198,7 @@ export default function Navbar() {
                       <Link
                         key={id}
                         to={to}
-                        className={`px-3 py-1.5 text-sm rounded-lg transition-colors ${
+                        className={`px-3 py-1.5 text-sm rounded-lg transition-colors ease-apple duration-300 ${
                           active
                             ? 'text-keqing-purple bg-keqing-purple/10'
                             : 'text-gray-700 dark:text-gray-300 hover:text-keqing-purple dark:hover:text-keqing-purple hover:bg-black/5 dark:hover:bg-white/5'
@@ -220,7 +220,7 @@ export default function Navbar() {
                       onClick={() => setIsMusicCardOpen(!isMusicCardOpen)}
                       aria-label="音乐播放器"
                       aria-expanded={isMusicCardOpen}
-                      className={`p-2 rounded-full transition-colors ${
+                      className={`p-2 rounded-full transition-colors ease-apple duration-300 ${
                         isMusicCardOpen
                           ? 'bg-keqing-purple text-white'
                           : 'bg-keqing-purple/10 hover:bg-keqing-purple/20 text-keqing-purple dark:bg-white/10 dark:hover:bg-white/20 dark:text-white'
@@ -239,7 +239,7 @@ export default function Navbar() {
                   aria-expanded={isMobileMenuOpen}
                 >
                   <span
-                    className={`absolute inset-0 flex items-center justify-center transition-all duration-200 ${
+                    className={`absolute inset-0 flex items-center justify-center transition-all ease-apple duration-200 ${
                       isMobileMenuOpen
                         ? 'opacity-0 rotate-90 scale-50'
                         : 'opacity-100 rotate-0 scale-100'
@@ -248,7 +248,7 @@ export default function Navbar() {
                     <Menu size={24} />
                   </span>
                   <span
-                    className={`absolute inset-0 flex items-center justify-center transition-all duration-200 ${
+                    className={`absolute inset-0 flex items-center justify-center transition-all ease-apple duration-200 ${
                       isMobileMenuOpen
                         ? 'opacity-100 rotate-0 scale-100'
                         : 'opacity-0 -rotate-90 scale-50'
@@ -266,7 +266,7 @@ export default function Navbar() {
         {currentTrack && (
           <div
             ref={musicPopupRef}
-            className={`absolute right-3 md:right-6 top-full mt-2 z-50 origin-top-right transition-all duration-200 ease-out ${
+            className={`absolute right-3 md:right-6 top-full mt-2 z-50 origin-top-right transition-all duration-200 ease-apple ${
               isMusicCardOpen
                 ? 'opacity-100 pointer-events-auto'
                 : 'opacity-0 scale-95 -translate-y-1 pointer-events-none'
@@ -279,7 +279,7 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       <div
-        className={`md:hidden fixed top-[72px] left-3 right-3 z-40 transition-all duration-200 ease-out origin-top ${
+        className={`md:hidden fixed top-[72px] left-3 right-3 z-40 transition-all duration-200 ease-apple origin-top ${
           isMobileMenuOpen
             ? 'opacity-100 pointer-events-auto'
             : 'opacity-0 scale-95 -translate-y-2 pointer-events-none'
@@ -293,7 +293,7 @@ export default function Navbar() {
                 key={id}
                 to={to}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className={`block w-full text-left py-2 px-4 rounded-lg transition-all duration-200 transform text-gray-800 dark:text-gray-200 ${
+                className={`block w-full text-left py-2 px-4 rounded-lg transition-all ease-apple duration-200 transform text-gray-800 dark:text-gray-200 ${
                   isMobileMenuOpen
                     ? 'opacity-100 translate-x-0'
                     : 'opacity-0 -translate-x-2'
@@ -307,7 +307,7 @@ export default function Navbar() {
             {navLinks.map(({ id, label, to }, i) => {
               // home 走 scrollToSection，原因同桌面端导航
               const isRoute = to && !to.startsWith('/#') && id !== 'home';
-              const baseClass = `block w-full text-left py-2 px-4 rounded-lg transition-all duration-200 transform text-gray-800 dark:text-gray-200 ${
+              const baseClass = `block w-full text-left py-2 px-4 rounded-lg transition-all ease-apple duration-200 transform text-gray-800 dark:text-gray-200 ${
                 isMobileMenuOpen
                   ? 'opacity-100 translate-x-0'
                   : 'opacity-0 -translate-x-2'
@@ -345,7 +345,7 @@ export default function Navbar() {
                     rel="noopener noreferrer"
                     aria-label={label}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className={`flex items-center justify-center w-full py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-black/5 dark:hover:bg-white/10 transition-all duration-200 transform ${
+                    className={`flex items-center justify-center w-full py-2 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-black/5 dark:hover:bg-white/10 transition-all ease-apple duration-200 transform ${
                       isMobileMenuOpen
                         ? 'opacity-100 translate-x-0'
                         : 'opacity-0 -translate-x-2'

@@ -31,7 +31,7 @@ function MemberItem({ member, delay }) {
       </span>
       <span className="min-w-0 flex-1">
         <span
-          className={`block font-bold truncate transition-colors ${
+          className={`block font-bold truncate transition-colors ease-apple duration-300 ${
             linked ? 'group-hover:text-keqing-purple' : ''
           }`}
         >
@@ -84,13 +84,13 @@ export default function AllContributorsPage() {
   }, []);
 
   return (
-    <div className={`min-h-screen bg-[var(--page-bg)] text-[var(--text-primary)] transition-colors duration-300 ${pageEnterEnabled ? 'animate-fade-in-up' : ''}`}>
+    <div className={`min-h-screen bg-[var(--page-bg)] text-[var(--text-primary)] transition-colors ease-apple duration-300 ${pageEnterEnabled ? 'animate-fade-in-up' : ''}`}>
       <main className="pt-28 pb-20 md:pt-36 md:pb-32">
         <div className="max-w-7xl mx-auto px-4 md:px-6">
           <div className="mb-12 md:mb-16">
             <Link
               to="/"
-              className="link-glow inline-flex items-center gap-2 text-sm text-[var(--text-secondary)] hover:text-keqing-purple transition-colors mb-6 rounded-lg px-3 py-1.5 -ml-3"
+              className="link-glow inline-flex items-center gap-2 text-sm text-[var(--text-secondary)] hover:text-keqing-purple transition-colors ease-apple duration-300 mb-6 rounded-lg px-3 py-1.5 -ml-3"
             >
               <ArrowLeft size={18} />
               返回首页

@@ -32,7 +32,7 @@ function NotFound() {
       <p className="text-[var(--text-secondary)]">页面不存在或已被移动</p>
       <Link
         to="/"
-        className="px-4 py-2 rounded-lg text-keqing-purple bg-keqing-purple/10 hover:bg-keqing-purple/20 transition-colors"
+        className="px-4 py-2 rounded-lg text-keqing-purple bg-keqing-purple/10 hover:bg-keqing-purple/20 transition-colors ease-apple duration-300"
       >
         返回首页
       </Link>
@@ -46,7 +46,7 @@ function App() {
       <MusicProvider>
         <BrowserRouter>
           <ScrollToTop />
-          <div className="min-h-screen bg-[var(--page-bg)] text-[var(--text-primary)] transition-colors duration-300">
+          <div className="min-h-screen bg-[var(--page-bg)] text-[var(--text-primary)] transition-colors ease-apple duration-300">
             <Navbar />
             <Routes>
               <Route path="/" element={<HomePage />} />
