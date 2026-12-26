@@ -7,6 +7,7 @@ import MusicPlayerCard from './MusicPlayerCard';
 import LiquidGlass from './LiquidGlass';
 import OptimizedImage from './OptimizedImage';
 import BilibiliIcon from './icons/BilibiliIcon';
+import GithubIcon from './icons/GithubIcon';
 
 const HERO_BOTTOM_THRESHOLD = 80;
 
@@ -20,12 +21,17 @@ const rightNavLinks = [
   { id: 'contributors', label: '贡献者', to: '/contributors' },
 ];
 
-// 右侧外链预留区，后续可直接添加
+// 右侧外链，后续可直接添加
 const externalLinks = [
   {
     label: 'B站',
     href: 'https://space.bilibili.com/3632305880959347?spm_id_from=333.1387.follow.user_card.click',
     icon: BilibiliIcon,
+  },
+  {
+    label: 'GitHub',
+    href: 'https://github.com/keqing-birthday/keqing1120',
+    icon: GithubIcon,
   },
 ];
 
