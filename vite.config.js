@@ -1,7 +1,12 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+
+const pkg = JSON.parse(
+  readFileSync(fileURLToPath(new URL('./package.json', import.meta.url)), 'utf-8')
+);
 
 function injectFontDisplaySwap() {
   return {
@@ -110,6 +115,11 @@ export default defineConfig({
     injectThemeVariables(),
     injectFontDisplaySwap(),
   ],
+  // 只向前端注入版本号字符串，避免组件直接 import package.json 把
+  // scripts / devDependencies 打进 bundle
+  define: {
+    __APP_VERSION__: JSON.stringify(pkg.version),
+  },
   build: {
     // Vite 8 默认用 Lightning CSS 压缩，它会将有相同值的
     // backdrop-filter 与 -webkit-backdrop-filter 误判为重复声明并删除标准前缀，

@@ -79,11 +79,28 @@ export default function FooterParticles() {
       particles = Array.from({ length: PARTICLE_COUNT }, createParticle);
     };
 
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     const draw = () => {
       if (!isVisible) {
         // 必须重置为 null，否则滚回视口后 observer 因 animationId 非 null
         // 永远不会重新启动动画（参照 ContentParticles 的正确写法）
         animationId = null;
+        return;
+      }
+      // 「减少动态效果」：只画一帧静态粒子，不启动循环
+      if (reduceMotion) {
+        animationId = null;
+        const rect0 = canvas.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect0.width, rect0.height);
+        particles.forEach((p) => {
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = p.opacity;
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
         return;
       }
 

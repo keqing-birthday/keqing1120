@@ -1,7 +1,10 @@
 import FooterParticles from './FooterParticles';
 import { footerConfig } from '../config/content.config';
 import { siteConfig } from '../config/site.config';
-import pkg from '../../package.json';
+
+// __APP_VERSION__ 由 vite.config.js 的 define 注入（只含版本号字符串），
+// 避免把整个 package.json（scripts/devDependencies）打进前端 bundle
+const appVersion = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '';
 
 export default function Footer() {
   const isEnabled = (section) => section?.status === 'enable';
@@ -36,7 +39,7 @@ export default function Footer() {
           )}
 
           {isEnabled(footerConfig.version) && (
-            <p>版本号 v{pkg.version}</p>
+            <p>版本号 v{appVersion}</p>
           )}
 
           {siteConfig.icp?.text && (

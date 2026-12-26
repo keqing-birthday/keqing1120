@@ -44,7 +44,7 @@ export default function ContactPanel({ title, description }) {
         if (!ok) throw new Error('execCommand copy failed');
       }
       setCopied(true);
-      showToast(`已复制到剪贴板：${qqGroup}`);
+      showToast('复制成功');
       setTimeout(() => setCopied(false), 2000);
     } catch {
       showToast('复制失败，请手动选择群号', 'error');
@@ -54,10 +54,11 @@ export default function ContactPanel({ title, description }) {
   return (
     <section id="contact" className="py-20 md:py-32">
       <Toast
+        // key 让每次新提示重挂载，show 从 false 开始，保证进场动画每次都播放
+        key={toast.key}
         message={toast.message}
         type={toast.type}
         visible={toast.show}
-        trigger={toast.key}
         onClose={hideToast}
       />
       <div className="max-w-7xl mx-auto px-4 md:px-6">

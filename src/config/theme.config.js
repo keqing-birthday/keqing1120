@@ -126,8 +126,10 @@ export const themeConfig = {
       // 主按钮文字颜色
       primaryButtonText: '#ffffff',
 
-      // 次按钮文字颜色：Hero 区「了解更多」按钮默认文字（取主题色 accentPink）
-      secondaryButtonText: accentPink,
+      // 次按钮文字颜色：Hero 区「了解更多」按钮默认文字。
+      // Hero 背景是深色星空（浅色模式亦然），文字必须用浅色保证对比度，
+      // 配合 index.css 里 #home 按钮的 text-shadow 阅读无压力。
+      secondaryButtonText: '#f6f2fb',
 
       // 次按钮悬停文字颜色
       secondaryButtonHoverText: '#ffffff',

@@ -1,0 +1,22 @@
+/* 由 scripts/subset_fonts.py 生成：按站点实际用字子集化的 LXGW 字体 */
+@font-face {
+  font-family: 'LXGW Neo ZhiSong';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/LXGWNeoZhiSong-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'LXGW WenKai Lite';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/LXGWWenKaiLite-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'LXGW WenKai Lite';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/LXGWWenKaiLite-700.woff2') format('woff2');
+}

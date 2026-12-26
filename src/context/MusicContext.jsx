@@ -1,6 +1,7 @@
 import { useRef, useState, useEffect, useCallback } from 'react';
 import { MusicContext } from './music-context';
 import { playlist as defaultPlaylist } from '../config/content.config';
+import { safeGet, safeSet } from '../utils/storage';
 
 export function MusicProvider({ children }) {
   const audioRef = useRef(null);
@@ -10,7 +11,7 @@ export function MusicProvider({ children }) {
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [volume, setVolumeState] = useState(() => {
-    const saved = localStorage.getItem('keqing-volume');
+    const saved = safeGet('keqing-volume');
     const parsed = parseFloat(saved);
     return Number.isFinite(parsed) ? Math.max(0, Math.min(1, parsed)) : 0.7;
   });
@@ -156,7 +157,7 @@ export function MusicProvider({ children }) {
   }, [currentIndex, play]);
 
   useEffect(() => {
-    localStorage.setItem('keqing-volume', volume);
+    safeSet('keqing-volume', volume);
     const audio = audioRef.current;
     if (audio) audio.volume = volume;
   }, [volume]);
