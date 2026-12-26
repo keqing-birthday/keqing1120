@@ -49,7 +49,7 @@ export default function MusicPlayerCard({ compact = false }) {
             <div className="flex items-center gap-1 mt-1">
               <button
                 onClick={prev}
-                className="p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                className="p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors ease-apple duration-300"
                 aria-label="上一首"
               >
                 <SkipBack size={14} />
@@ -57,13 +57,13 @@ export default function MusicPlayerCard({ compact = false }) {
               <button
                 onClick={toggle}
                 aria-label={isPlaying ? '暂停' : '播放'}
-                className="p-1.5 bg-keqing-purple hover:bg-purple-600 rounded-full transition-colors text-white"
+                className="p-1.5 bg-keqing-purple hover:bg-purple-600 rounded-full transition-colors ease-apple duration-300 text-white"
               >
                 {isPlaying ? <Pause size={14} /> : <Play size={14} className="ml-0.5" />}
               </button>
               <button
                 onClick={next}
-                className="p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                className="p-1 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors ease-apple duration-300"
                 aria-label="下一首"
               >
                 <SkipForward size={14} />
@@ -120,7 +120,7 @@ export default function MusicPlayerCard({ compact = false }) {
           }}
         >
           <div
-            className="h-full bg-keqing-purple rounded-full transition-all"
+            className="h-full bg-keqing-purple rounded-full transition-all ease-apple duration-300"
             style={{ width: `${progress}%` }}
           />
         </div>
@@ -134,7 +134,7 @@ export default function MusicPlayerCard({ compact = false }) {
       <div className="flex items-center justify-center gap-3 mb-4">
         <button
           onClick={prev}
-          className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+          className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors ease-apple duration-300"
           aria-label="上一首"
         >
           <SkipBack size={18} />
@@ -142,13 +142,13 @@ export default function MusicPlayerCard({ compact = false }) {
         <button
           onClick={toggle}
           aria-label={isPlaying ? '暂停' : '播放'}
-          className="p-3 bg-keqing-purple hover:bg-purple-600 rounded-full transition-colors text-white"
+          className="p-3 bg-keqing-purple hover:bg-purple-600 rounded-full transition-colors ease-apple duration-300 text-white"
         >
           {isPlaying ? <Pause size={20} /> : <Play size={20} className="ml-0.5" />}
         </button>
         <button
           onClick={next}
-          className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+          className="p-2 rounded-full hover:bg-black/5 dark:hover:bg-white/10 transition-colors ease-apple duration-300"
           aria-label="下一首"
         >
           <SkipForward size={18} />
@@ -159,7 +159,7 @@ export default function MusicPlayerCard({ compact = false }) {
       <div className="flex items-center gap-2">
         <button
           onClick={() => setVolume(volume === 0 ? 0.7 : 0)}
-          className="p-1 rounded hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+          className="p-1 rounded hover:bg-black/5 dark:hover:bg-white/10 transition-colors ease-apple duration-300"
           aria-label={volume === 0 ? '取消静音' : '静音'}
         >
           {volume === 0 ? <VolumeX size={16} /> : <Volume2 size={16} />}

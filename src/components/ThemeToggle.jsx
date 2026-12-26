@@ -17,7 +17,7 @@ export default function ThemeToggle() {
         <button
           key={id}
           onClick={() => setTheme(id)}
-          className={`p-1.5 sm:p-2 rounded-full transition-all ${
+          className={`p-1.5 sm:p-2 rounded-full transition-all ease-apple duration-300 ${
             theme === id
               ? 'bg-keqing-purple text-white shadow-sm'
               : 'text-gray-600 dark:text-gray-300 hover:text-keqing-purple dark:hover:text-keqing-purple'

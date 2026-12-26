@@ -7,7 +7,7 @@ export default function Footer() {
   const isEnabled = (section) => section?.status === 'enable';
 
   return (
-    <footer className="relative py-12 bg-[var(--page-bg)] border-t border-[var(--border-color)] overflow-hidden transition-colors duration-300">
+    <footer className="relative py-12 bg-[var(--page-bg)] border-t border-[var(--border-color)] overflow-hidden transition-colors ease-apple duration-300">
       <FooterParticles />
       <div className="relative z-10 max-w-7xl mx-auto px-4 md:px-6 text-center">
         {isEnabled(footerConfig.brand) && (
@@ -45,7 +45,7 @@ export default function Footer() {
                 href={siteConfig.icp.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[var(--accent-purple)] transition-colors"
+                className="hover:text-[var(--accent-purple)] transition-colors ease-apple duration-300"
               >
                 {siteConfig.icp.text}
               </a>

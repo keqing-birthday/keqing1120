@@ -11,7 +11,7 @@ body {
   font-weight: 400;
   background-color: var(--page-bg);
   color: var(--text-primary);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* 自定义滚动条 */
@@ -65,7 +65,7 @@ html {
     0 1px 0 rgba(255, 255, 255, 0.1) inset;
   backdrop-filter: blur(var(--effects-glass-blur-light)) saturate(140%);
   -webkit-backdrop-filter: blur(var(--effects-glass-blur-light)) saturate(140%);
-  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  transition: background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .dark .glass-card {
@@ -143,9 +143,9 @@ html.dark header.hero-mode .liquid-glass-blur,
 /* 导航栏 LiquidGlass 在封面区/正常区切换时增加背景与边框过渡 */
 header .liquid-glass {
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-    filter 0.3s ease,
-    background 0.3s ease,
-    border-color 0.3s ease;
+    filter 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* 封面区导航栏文字统一使用浅色，加轻微阴影保证在复杂背景上可读 */
@@ -185,7 +185,7 @@ header.hero-mode button:hover {
 }
 .animate-fade-in-up {
   animation: fade-in-up var(--effects-animations-page-enter-duration, 0.5s)
-    var(--effects-animations-page-enter-easing, ease-out) forwards;
+    var(--effects-animations-page-enter-easing, cubic-bezier(0.22, 1, 0.36, 1)) forwards;
 }
 
 /* Swiper 导航箭头颜色 */
@@ -230,7 +230,7 @@ header.hero-mode button:hover {
 .btn-glow {
   position: relative;
   transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
-    box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .btn-glow::after {
   content: '';
@@ -241,7 +241,7 @@ header.hero-mode button:hover {
   filter: blur(var(--effects-animations-button-glow-shadow-blur, 12px));
   opacity: 0;
   z-index: -1;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .btn-glow:hover {
   transform: translateY(var(--effects-animations-button-glow-lift, -3px));
@@ -286,7 +286,7 @@ header.hero-mode button:hover {
 
 /* 毛玻璃卡片：增强悬停上浮与光晕 */
 .glass-card {
-  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease,
+  transition: background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .glass-card-hover:hover {
@@ -299,7 +299,7 @@ header.hero-mode button:hover {
 
 /* 图标容器：悬停时轻微旋转 + 放大 */
 .icon-hover {
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s ease;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .group:hover .icon-hover,
 .icon-hover:hover {
@@ -529,7 +529,7 @@ header.hero-mode button:hover {
 .reveal {
   opacity: 0;
   transform: translateY(16px);
-  transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s ease-out;
 }
 
 .reveal.is-visible {
