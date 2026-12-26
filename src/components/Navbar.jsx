@@ -42,6 +42,8 @@ export default function Navbar() {
   const [musicCardEverOpened, setMusicCardEverOpened] = useState(false);
   const [isOverHero, setIsOverHero] = useState(true);
   const [isDark, setIsDark] = useState(false);
+  // 首页内当前浏览到的锚点区块（home/recruit/contact），驱动左侧导航高亮
+  const [activeSection, setActiveSection] = useState('home');
   const { isPlaying, currentTrack } = useMusic();
   const musicButtonRef = useRef(null);
   const musicPopupRef = useRef(null);
@@ -70,6 +72,34 @@ export default function Navbar() {
       window.removeEventListener('resize', checkHero);
     };
   }, [location.pathname]);
+
+  // 锚点导航高亮：左侧导航都是首页内区块（/#recruit、/#contact），
+  // 路径恒为 /，必须按滚动位置判断当前区块，否则高亮永远停在"首页"
+  useEffect(() => {
+    if (pathname !== '/') return;
+    const sectionIds = navLinks.map(({ id }) => id);
+    const NAV_OFFSET = 120;
+
+    const update = () => {
+      const pos = window.scrollY + NAV_OFFSET;
+      let current = sectionIds[0];
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        // 用矩形位置而非 offsetTop：后者相对 offsetParent，
+        // 区块若有定位祖先（含 transform 的容器）会量错
+        if (el && el.getBoundingClientRect().top + window.scrollY <= pos) current = id;
+      }
+      setActiveSection(current);
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [pathname]);
 
   // 监听主题变化（含系统主题）
   useEffect(() => {
@@ -155,7 +185,7 @@ export default function Navbar() {
                   {navLinks.map(({ id, label, to }) => {
                     // home 走 scrollToSection（Link 导航到同一路径是无操作，页面不会回顶）
                     const isRoute = to && !to.startsWith('/#') && id !== 'home';
-                    const active = pathname === to;
+                    const active = pathname === '/' && id === activeSection;
                     const className = `px-3 py-1.5 text-sm rounded-lg transition-colors ease-apple duration-300 ${
                       active
                         ? 'text-keqing-purple bg-keqing-purple/10'
